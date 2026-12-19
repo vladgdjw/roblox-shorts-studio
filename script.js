@@ -343,6 +343,13 @@ function renderStory() {
     visual,
     includeVoice
   );
+currentProjectData = {
+  topic,
+  genre,
+  duration,
+  visual,
+  includeVoice
+};
 
   const title = topic.length > 58
     ? topic.slice(0, 55) + "..."
