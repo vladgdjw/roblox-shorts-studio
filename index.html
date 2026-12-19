@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <title>Roblox Shorts Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>ROBLOX<span class="brand-light">SHORTS</span><small>STUDIO</small></span></a>
+    <nav><a class="active" href="#studio">Studio</a><a href="#how">How it works</a></nav>
+    <span class="status"><i></i> CREATOR WORKSPACE</span>
+  </header>
+
+  <main id="studio">
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR STORY. YOUR NEXT VIRAL SHORT.</div>
+      <h1>Make stories that<br><span>stop the scroll.</span></h1>
+      <p class="hero-copy">Turn a simple idea into a Roblox-style Shorts script, scene prompts and an English voiceover plan.</p>
+      <div class="hero-tags"><span>✦ Story generator</span><span>▣ Scene-by-scene prompts</span><span>♫ English voiceover</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel settings-panel">
+        <div class="panel-heading"><div><span class="step">01 / CREATE</span><h2>Build your story</h2></div><span class="spark">✳</span></div>
+        <form id="generator-form">
+          <label for="topic">What's your video about?</label>
+          <textarea id="topic" rows="3" placeholder="Example: A noob finds a secret door under his house..." required>A Roblox noob discovers a secret room that changes everything</textarea>
+          <div class="field-grid">
+            <div><label for="genre">Story genre</label><select id="genre"><option value="mystery">Mystery</option><option value="horror">Spooky (non-graphic)</option><option value="comedy">Comedy</option><option value="adventure">Adventure</option><option value="drama">Emotional twist</option></select></div>
+            <div><label for="duration">Video length</label><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+          </div>
+          <label for="visual">Visual style</label>
+          <select id="visual"><option value="cinematic">Cinematic Roblox 3D</option><option value="bright">Bright, colorful game style</option><option value="dramatic">Dramatic lighting</option><option value="classic">Classic blocky Roblox</option></select>
+          <label class="toggle-row"><span><b>English voiceover</b><small>Include narration for every scene</small></span><input id="voiceover" type="checkbox" checked><i class="toggle"></i></label>
+          <button class="generate-btn" type="submit"><span>✦</span> Generate my story <b>→</b></button>
+          <p class="fine-print">Creates a structured starter script in your browser. No account needed.</p>
+        </form>
+      </div>
+
+      <div class="panel output-panel" id="output">
+        <div class="panel-heading output-heading"><div><span class="step">02 / YOUR CREATION</span><h2>Story preview</h2></div><span class="live-pill"><i></i> READY</span></div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon">✧</div><h3>Your next story starts here</h3><p>Enter an idea and hit generate. Your scenes, narration and video prompts will appear in this space.</p><div class="mini-samples"><span>HOOK</span><span>SCENES</span><span>VOICEOVER</span></div></div>
+        <div id="results" class="results hidden"></div>
+      </div>
+    </section>
+
+    <section class="how" id="how"><div><span class="step">03 / SIMPLE WORKFLOW</span><h2>From idea to upload.</h2></div><div class="how-grid"><article><span>01</span><h3>Pick an idea</h3><p>Start with a mystery, funny moment or unexpected twist.</p></article><article><span>02</span><h3>Build the scenes</h3><p>Get a short script with visual prompts for each moment.</p></article><article><span>03</span><h3>Create & publish</h3><p>Use the prompts in your video tools, edit and upload your Short.</p></article></div></section>
+    <footer><span class="brand-mark small">R</span><span>ROBLOX SHORTS STUDIO</span><span class="footer-note">Made for creative stories · Unofficial fan project</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
