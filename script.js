@@ -359,11 +359,16 @@ currentProjectData = {
 
   results.innerHTML = `
     <div class="result-top">
-      <h3>${safeTitle}</h3>
-      <button class="copy-btn" id="copy-all" type="button">
-        Copy all ↗
-      </button>
-    </div>
+  <h3>${safeTitle}</h3>
+  <div>
+    <button class="copy-btn" id="save-project" type="button">
+      Save project ☆
+    </button>
+    <button class="copy-btn" id="copy-all" type="button">
+      Copy all ↗
+    </button>
+  </div>
+</div>
 
     ${scenes.map((scene, index) => `
       <article class="scene">
