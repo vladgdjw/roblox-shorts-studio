@@ -230,6 +230,99 @@ const visualPrompt = [
   });
 }
 
+
+let currentProjectData = null;
+const PROJECTS_KEY = "robloxShortsStudioProjects";
+
+function readProjects() {
+  try {
+    return JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function renderProjects() {
+  const list = document.getElementById("projects-list");
+  if (!list) return;
+
+  const projects = readProjects();
+
+  if (!projects.length) {
+    list.innerHTML = '<div class="projects-empty">Your saved stories will appear here.</div>';
+    return;
+  }
+
+  list.innerHTML = projects.map(project => `
+    <article class="project-card">
+      <div class="project-info">
+        <span class="project-date">${new Date(project.createdAt).toLocaleDateString()}</span>
+        <h3>${escapeHtml(project.topic)}</h3>
+        <p>${escapeHtml(project.genre)} · ${project.duration} seconds</p>
+      </div>
+      <div class="project-actions">
+        <button class="copy-btn" data-open-project="${project.id}">Open ↗</button>
+        <button class="copy-btn" data-delete-project="${project.id}">Delete</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function saveCurrentProject() {
+  if (!currentProjectData) return;
+
+  const projects = readProjects();
+
+  projects.unshift({
+    ...currentProjectData,
+    id: String(Date.now()),
+    createdAt: new Date().toISOString()
+  });
+
+  try {
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects.slice(0, 50)));
+    renderProjects();
+    document.getElementById("save-project").textContent = "Saved ✓";
+  } catch {
+    document.getElementById("save-project").textContent = "Storage full";
+  }
+}
+
+const projectsList = document.getElementById("projects-list");
+
+projectsList.addEventListener("click", event => {
+  const openButton = event.target.closest("[data-open-project]");
+  const deleteButton = event.target.closest("[data-delete-project]");
+
+  if (openButton) {
+    const project = readProjects().find(
+      item => item.id === openButton.dataset.openProject
+    );
+
+    if (!project) return;
+
+    topicInput.value = project.topic;
+    document.getElementById("genre").value = project.genre;
+    document.getElementById("duration").value = project.duration;
+    document.getElementById("visual").value = project.visual;
+    document.getElementById("voiceover").checked = project.includeVoice;
+
+    renderStory();
+    document.getElementById("output").scrollIntoView({ behavior: "smooth" });
+  }
+
+  if (deleteButton) {
+    const remaining = readProjects().filter(
+      item => item.id !== deleteButton.dataset.deleteProject
+    );
+
+    localStorage.setItem(PROJECTS_KEY, JSON.stringify(remaining));
+    renderProjects();
+  }
+});
+
+renderProjects();
+
 function renderStory() {
   const topic = topicInput.value.trim();
 
