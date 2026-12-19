@@ -164,6 +164,7 @@ function buildStory(topic, genre, duration, visual, includeVoice) {
         : voiceLines[(index - 1) % voiceLines.length];
 
 
+
 const cameraMoves = [
   "fast cinematic push-in toward the main character",
   "smooth tracking shot following the character",
@@ -200,6 +201,25 @@ const transitions = [
   "smooth fade through atmospheric light",
   "continuous camera movement connecting both scenes"
 ];
+
+const prompt = [
+  style,
+  "vertical 9:16 YouTube Shorts framing",
+  "consistent Roblox avatar designs across every scene",
+  "clear readable action and polished 3D animation",
+  "CAMERA: " + pick(cameraMoves, seed + index),
+  "CHARACTER ANIMATION: " + pick(characterActions, seed + index + 2),
+  "LIGHTING: " + pick(lightingOptions, seed + index + 4),
+  "VISUAL EFFECTS: " + pick(visualEffects, seed + index + 6),
+  "TRANSITION: " + pick(transitions, seed + index + 8),
+  index === 0
+    ? "instant visual hook in the first second"
+    : "maintain visual continuity with the previous scene",
+  "no logos, no subtitles, no UI text",
+  "Scene: " + beat.action,
+  "Story topic: " + topic
+].join(", ");
+
     return {
       time: start + "–" + end + "s",
       title: beat.title,
