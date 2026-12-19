@@ -291,3 +291,53 @@ form.addEventListener("submit", event => {
   event.preventDefault();
   renderStory();
 });
+
+const hooksButton = document.getElementById("generate-hooks");
+const hooksResult = document.getElementById("hooks-result");
+
+const hookTemplates = [
+  topic => `Nobody believed me when I discovered this about ${topic}...`,
+  topic => `I thought ${topic} was completely normal... until THIS happened.`,
+  topic => `What happens if you try something nobody dares to do in ${topic}?`,
+  topic => `Everyone ignored the biggest secret in ${topic}. I found it.`,
+  topic => `This one discovery changed everything about ${topic}...`
+];
+
+hooksButton.addEventListener("click", () => {
+  const topic = topicInput.value.trim();
+
+  if (!topic) {
+    topicInput.focus();
+    return;
+  }
+
+  const hooks = hookTemplates.map(template => template(topic));
+
+  hooksResult.innerHTML = `
+    <div style="margin-top:18px">
+      ${hooks.map((hook, index) => `
+        <div class="scene">
+          <div class="scene-head">
+            <span>HOOK ${String(index + 1).padStart(2, "0")}</span>
+            <button class="copy-btn" type="button"
+              data-hook-index="${index}">Copy ↗</button>
+          </div>
+          <h4>${escapeHtml(hook)}</h4>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  hooksResult.querySelectorAll("[data-hook-index]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const hook = hooks[Number(button.dataset.hookIndex)];
+
+      try {
+        await navigator.clipboard.writeText(hook);
+        button.textContent = "Copied ✓";
+      } catch {
+        button.textContent = "Copy unavailable";
+      }
+    });
+  });
+});
