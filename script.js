@@ -4,36 +4,112 @@ const topicInput = document.getElementById("topic");
 const results = document.getElementById("results");
 const emptyState = document.getElementById("empty-state");
 
-const genreIdeas = {
-  mystery: [
-    "A strange sound comes from behind the wall.",
-    "A hidden clue appears where nobody expects it.",
-    "The final discovery changes what the player believed."
-  ],
-  horror: [
-    "The lights flicker in an empty Roblox hallway.",
-    "A mysterious figure appears far in the distance.",
-    "A surprising reveal explains the strange events."
-  ],
-  comedy: [
-    "The noob tries a simple task and everything goes wrong.",
-    "Each attempt becomes even more ridiculous.",
-    "An unexpected character solves it in the funniest way."
-  ],
-  adventure: [
-    "A mysterious map leads to a place no player has seen.",
-    "The hero faces a clever challenge and finds a secret path.",
-    "The journey ends with an exciting new discovery."
-  ],
-  drama: [
-    "The hero feels left out when everyone ignores them.",
-    "One small act reveals who their real friend is.",
-    "A heartfelt twist brings the characters together."
-  ]
+const storyBlueprints = {
+  mystery: {
+    hooks: [
+      "Nobody in the server was supposed to find this...",
+      "At first, it looked like an ordinary Roblox day.",
+      "The map had one rule. Our hero was about to break it."
+    ],
+    beats: [
+      "A strange detail appears that nobody else seems to notice.",
+      "The hero follows a trail of clues and discovers a hidden mechanism.",
+      "A new clue changes the meaning of everything seen so far.",
+      "The secret is revealed, but one detail still does not make sense."
+    ],
+    endings: [
+      "The door closes... and a new message appears behind the hero.",
+      "The secret is solved, but the server has already changed.",
+      "Just when everything seems over, someone joins the empty server."
+    ]
+  },
+  horror: {
+    hooks: [
+      "The server was empty. So who was typing?",
+      "Our Roblox character noticed someone standing at the end of the hall.",
+      "There was only one rule in this game: never turn around."
+    ],
+    beats: [
+      "A light flickers in a place that should have no power.",
+      "A distant silhouette appears, then vanishes when the hero looks again.",
+      "The environment changes slightly, as if someone is following the player.",
+      "The hero finds a clue that reveals the truth."
+    ],
+    endings: [
+      "The screen fades out, leaving one final mysterious notification.",
+      "The hero escapes, but the same figure appears in the lobby.",
+      "A quiet twist reveals that the strange events are not finished."
+    ]
+  },
+  comedy: {
+    hooks: [
+      "This noob had one job. It went terribly.",
+      "The easiest Roblox challenge somehow became a disaster.",
+      "Everyone said this was impossible. Our hero misunderstood the assignment."
+    ],
+    beats: [
+      "A simple plan goes wrong in an unexpectedly silly way.",
+      "The hero tries a bigger solution and makes the situation even funnier.",
+      "A friend offers advice that creates a brand-new problem.",
+      "The hero accidentally discovers a ridiculous shortcut."
+    ],
+    endings: [
+      "The noob celebrates, not realizing the challenge has restarted.",
+      "The friend takes credit for the whole thing.",
+      "The final gag turns the original problem upside down."
+    ]
+  },
+  adventure: {
+    hooks: [
+      "A mysterious map appeared in the hero's inventory.",
+      "Nobody had reached the final island... until today.",
+      "One hidden door started the biggest adventure on the server."
+    ],
+    beats: [
+      "The hero discovers a map pointing toward a forgotten location.",
+      "A clever obstacle forces the hero to try a different route.",
+      "A helpful character shares a clue but leaves out one important detail.",
+      "The hero reaches the destination and uncovers a surprising discovery."
+    ],
+    endings: [
+      "The adventure ends with a new map and an even bigger mystery.",
+      "The hero finds the treasure, but it belongs to someone unexpected.",
+      "A secret passage opens, hinting at the next episode."
+    ]
+  },
+  drama: {
+    hooks: [
+      "Everyone ignored the new player. Then one person noticed.",
+      "The hero thought nobody remembered their promise.",
+      "One small choice changed the whole server."
+    ],
+    beats: [
+      "The hero is left out while the other players make plans.",
+      "A small act of kindness reveals who can really be trusted.",
+      "A misunderstanding creates a difficult choice for the hero.",
+      "The characters finally hear each other and understand what happened."
+    ],
+    endings: [
+      "The hero discovers that the quietest friend cared all along.",
+      "The group makes things right and welcomes the new player.",
+      "A final message hints that the friendship will be tested again."
+    ]
+  }
 };
 
+const visualStyles = {
+  cinematic: "cinematic Roblox 3D, polished materials, dramatic camera movement",
+  bright: "bright colorful Roblox game world, playful animation, expressive characters",
+  dramatic: "dramatic Roblox 3D lighting, strong shadows, cinematic close-ups",
+  classic: "classic blocky Roblox avatar style, simple iconic shapes, lively movement"
+};
+
+function pick(items, seed) {
+  return items[Math.abs(seed) % items.length];
+}
+
 function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, char => ({
+  return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -42,46 +118,69 @@ function escapeHtml(value) {
   }[char]));
 }
 
-function makeScenes(topic, genre, duration, visual, voice) {
-  const count = Math.max(3, Math.min(6, Math.round(Number(duration) / 10)));
-  const beats = genreIdeas[genre];
-  const titles = [
-    "THE HOOK",
-    "SOMETHING IS WRONG",
-    "THE CLUE",
-    "THE BIG REVEAL",
-    "ONE LAST TWIST",
-    "THE END"
+function hashText(value) {
+  let hash = 0;
+  for (let i = 0; i < value.length; i++) {
+    hash = (hash * 31 + value.charCodeAt(i)) | 0;
+  }
+  return hash;
+}
+
+function buildStory(topic, genre, duration, visual, includeVoice) {
+  const blueprint = storyBlueprints[genre] || storyBlueprints.mystery;
+  const seed = hashText(topic + genre);
+  const total = Number(duration);
+  const count = total <= 15 ? 3 : total <= 30 ? 4 : total <= 45 ? 5 : 6;
+  const style = visualStyles[visual] || visualStyles.cinematic;
+
+  const hook = pick(blueprint.hooks, seed);
+  const ending = pick(blueprint.endings, seed + 7);
+
+  const beats = [
+    { title: "THE HOOK", action: hook },
+    ...Array.from({ length: count - 2 }, (_, i) => ({
+      title: ["THE FIRST CLUE", "THINGS GET STRANGE", "THE BIG DECISION", "THE REVEAL"][i % 4],
+      action: pick(blueprint.beats, seed + i * 3)
+    })),
+    { title: "THE TWIST", action: ending }
   ];
 
-  const total = Number(duration);
+  const voiceLines = [
+    "I thought this was going to be a normal day...",
+    "But then I noticed something nobody else saw.",
+    "So I decided to find out what was really happening.",
+    "That is when everything started to make sense.",
+    "And the biggest surprise was still waiting."
+  ];
 
-  return Array.from({ length: count }, (_, i) => {
-    const start = Math.round(i * total / count);
-    const end = Math.round((i + 1) * total / count);
+  return beats.map((beat, index) => {
+    const start = Math.round(index * total / count);
+    const end = Math.round((index + 1) * total / count);
 
-    const beat = i === 0
-      ? `Meet the main character and introduce the idea: ${topic}. Make the first moment instantly intriguing.`
-      : beats[(i - 1) % beats.length];
+    const narration = index === 0
+      ? hook
+      : index === count - 1
+        ? ending
+        : voiceLines[(index - 1) % voiceLines.length];
 
-    const narration = i === 0
-      ? "This looked like a normal day in Roblox... until everything changed."
-      : i === count - 1
-        ? "And that was the moment nobody expected. What would you do?"
-        : [
-            "Wait... did you see that?",
-            "Something here doesn't make sense.",
-            "There has to be a secret behind this.",
-            "I can't believe what happens next."
-          ][(i - 1) % 4];
-
-    const prompt = `${visual} animation, Roblox block-style characters, expressive movement, ${i === 0 ? "fast cinematic opening" : i === count - 1 ? "dramatic reveal and satisfying ending" : "dynamic camera movement and clear storytelling"}, detailed game environment, vertical 9:16 composition, consistent character design. Scene action: ${beat}`;
+    const prompt = [
+      style,
+      "vertical 9:16 YouTube Shorts framing",
+      "consistent Roblox avatar designs across every scene",
+      "clear readable action, expressive character animation",
+      index === 0
+        ? "instant visual hook in the first second"
+        : "smooth cinematic transition and purposeful camera movement",
+      "no logos, no subtitles, no UI text",
+      "Scene: " + beat.action,
+      "Story topic: " + topic
+    ].join(", ");
 
     return {
-      time: `${start}–${end}s`,
-      title: titles[Math.min(i, titles.length - 1)],
-      action: beat,
-      voice: voice ? narration : "",
+      time: start + "–" + end + "s",
+      title: beat.title,
+      action: beat.action,
+      voice: includeVoice ? narration : "",
       prompt
     };
   });
@@ -97,29 +196,46 @@ function renderStory() {
 
   const genre = document.getElementById("genre").value;
   const duration = document.getElementById("duration").value;
-  const visual = document.getElementById("visual").selectedOptions[0].text;
-  const voice = document.getElementById("voiceover").checked;
+  const visual = document.getElementById("visual").value;
+  const includeVoice = document.getElementById("voiceover").checked;
 
-  const scenes = makeScenes(topic, genre, duration, visual, voice);
-  const title = topic.length > 52 ? topic.slice(0, 49) + "..." : topic;
+  const scenes = buildStory(
+    topic,
+    genre,
+    duration,
+    visual,
+    includeVoice
+  );
+
+  const title = topic.length > 58
+    ? topic.slice(0, 55) + "..."
+    : topic;
+
   const safeTitle = escapeHtml(title);
 
   results.innerHTML = `
     <div class="result-top">
       <h3>${safeTitle}</h3>
-      <button class="copy-btn" id="copy-all">Copy all ↗</button>
+      <button class="copy-btn" id="copy-all" type="button">
+        Copy all ↗
+      </button>
     </div>
 
-    ${scenes.map((s, i) => `
+    ${scenes.map((scene, index) => `
       <article class="scene">
         <div class="scene-head">
-          <span>SCENE ${String(i + 1).padStart(2, "0")} · ${s.time}</span>
-          <span>${s.title}</span>
+          <span>SCENE ${String(index + 1).padStart(2, "0")} · ${scene.time}</span>
+          <span>${scene.title}</span>
         </div>
-        <h4>${escapeHtml(s.action)}</h4>
-        ${s.voice ? `<p><strong>VOICEOVER:</strong> ${escapeHtml(s.voice)}</p>` : ""}
+
+        <h4>${escapeHtml(scene.action)}</h4>
+
+        ${scene.voice
+          ? `<p><strong>VOICEOVER:</strong> ${escapeHtml(scene.voice)}</p>`
+          : ""}
+
         <p><strong>VISUAL PROMPT:</strong></p>
-        <code>${escapeHtml(s.prompt)}</code>
+        <code>${escapeHtml(scene.prompt)}</code>
       </article>
     `).join("")}
 
@@ -130,30 +246,43 @@ function renderStory() {
 
     <div class="meta-block">
       <label>DESCRIPTION</label>
-      <p>A short Roblox story with a twist. Watch until the end! Subscribe for more stories. #Roblox #RobloxShorts #Gaming</p>
+      <p>A Roblox story with a surprising twist. Watch until the end and tell us what you would do! #Roblox #RobloxShorts #Gaming</p>
     </div>
 
     <div class="meta-block">
-      <label>CREATOR NOTE</label>
-      <p>This is a starter script. Generate each scene in your preferred video tool, keep the same character design, then edit the clips together in 9:16 format.</p>
+      <label>HOOK TIP</label>
+      <p>Show the most mysterious visual immediately. Avoid a long intro, keep each scene moving, and make the final moment invite viewers to comment.</p>
     </div>
+
+    <p class="fine-print">
+      Starter story engine · AI connection is the next development step.
+    </p>
   `;
 
   emptyState.classList.add("hidden");
   results.classList.remove("hidden");
 
   document.getElementById("copy-all").addEventListener("click", async () => {
-    const text = scenes.map((s, i) =>
-      `SCENE ${i + 1} (${s.time})\n${s.action}\n${s.voice ? "VOICEOVER: " + s.voice + "\n" : ""}VISUAL PROMPT: ${s.prompt}`
-    ).join("\n\n");
+    const text = [
+      title,
+      "",
+      ...scenes.flatMap((scene, index) => [
+        "SCENE " + (index + 1) + " (" + scene.time + ") — " + scene.title,
+        scene.action,
+        scene.voice ? "VOICEOVER: " + scene.voice : "",
+        "VISUAL PROMPT: " + scene.prompt,
+        ""
+      ]),
+      "#Roblox #RobloxShorts #Gaming"
+    ].filter(Boolean).join("\n");
+
+    const button = document.getElementById("copy-all");
 
     try {
-      await navigator.clipboard.writeText(
-        `${title}\n\n${text}\n\n#Roblox #RobloxShorts #Gaming`
-      );
-      document.getElementById("copy-all").textContent = "Copied ✓";
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied ✓";
     } catch {
-      document.getElementById("copy-all").textContent = "Select text to copy";
+      button.textContent = "Copy unavailable";
     }
   });
 }
