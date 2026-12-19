@@ -202,7 +202,7 @@ const transitions = [
   "continuous camera movement connecting both scenes"
 ];
 
-const prompt = [
+const visualPrompt = [
   style,
   "vertical 9:16 YouTube Shorts framing",
   "consistent Roblox avatar designs across every scene",
@@ -225,7 +225,7 @@ const prompt = [
       title: beat.title,
       action: beat.action,
       voice: includeVoice ? narration : "",
-      prompt
+      prompt: visualPrompt
     };
   });
 }
